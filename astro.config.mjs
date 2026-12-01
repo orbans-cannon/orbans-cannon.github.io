@@ -140,6 +140,11 @@ export default defineConfig({
       customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
       head: [
         { tag: 'meta', attrs: { name: 'google-site-verification', content: 'U2TwzOtOWJiSyk-Aj0J7_TywD8BxCwvCjyo4tcPnz-I' } },
+        // 點陣圖示：favicon.svg 之外給不吃 SVG 的地方用
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon-96.png', sizes: '96x96' } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon-192.png', sizes: '192x192' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'script', content: sidebarAccordionScript },
         { tag: 'script', content: sidebarToggleScript },
         { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },

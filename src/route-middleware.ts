@@ -34,6 +34,19 @@ export const onRequest = defineRouteMiddleware((context) => {
     }
   }
 
+  // 分享用縮圖（1200×630），中英文各一張。
+  if (context.site) {
+    const image = new URL(isEnPage ? '/og-en.png' : '/og.png', context.site).href;
+    const alt = isEnPage ? 'Orban’s Cannon: Breaching Byzantium' : '烏爾班大砲：轟開拜占庭';
+    route.head.push(
+      { tag: 'meta', attrs: { property: 'og:image', content: image }, content: '' },
+      { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, content: '' },
+      { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, content: '' },
+      { tag: 'meta', attrs: { property: 'og:image:alt', content: alt }, content: '' },
+      { tag: 'meta', attrs: { name: 'twitter:image', content: image }, content: '' },
+    );
+  }
+
   // 結構化資料：首頁是 WebSite，其餘可索引頁面是 Article。沒有 git 歷史，不寫發布與修改日期。
   if (!(badgeText && NOINDEX_BADGES.has(badgeText)) && context.site) {
     const url = new URL(context.url.pathname, context.site).href;
